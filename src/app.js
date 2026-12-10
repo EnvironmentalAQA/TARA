@@ -259,14 +259,14 @@
 
   /* ================= site views ================= */
   const app = document.getElementById('app');
-  const ROUTES = ['home', 'mocks', 'tsa', 'bmat', 'builder', 'history'];
+  const ROUTES = ['home', 'guides', 'mocks', 'tsa', 'bmat', 'builder', 'history'];
   function route() { const r = (location.hash || '#home').slice(1); return ROUTES.includes(r) ? r : 'home'; }
   function navLink(id, label) { return h('a', { href: '#' + id, 'aria-current': route() === id ? 'page' : null }, label); }
 
   function header() {
     return h('header', { class: 'site-head' }, h('div', { class: 'wrap' },
       h('a', { class: 'brand', href: '#home' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, h('i'), h('i', { class: 'f' }), h('i')), 'TARA Practice Room'),
-      h('nav', { class: 'nav', 'aria-label': 'Sections' }, navLink('home', 'Overview'), navLink('mocks', 'TARA papers'), navLink('tsa', 'TSA archive'), navLink('bmat', 'BMAT archive'), navLink('builder', 'Build a module'), navLink('history', 'My results'))));
+      h('nav', { class: 'nav', 'aria-label': 'Sections' }, navLink('home', 'Overview'), navLink('guides', 'Question guides'), navLink('mocks', 'TARA papers'), navLink('tsa', 'TSA archive'), navLink('bmat', 'BMAT archive'), navLink('builder', 'Build a module'), navLink('history', 'My results'))));
   }
 
   function renderSite() {
@@ -274,7 +274,7 @@
     const r = route();
     const main = h('main', { class: 'wrap' });
     const rb = resumeBanner(); if (rb) main.append(rb);
-    ({ home: viewHome, mocks: viewMocks, tsa: viewArchive('TSA'), bmat: viewArchive('BMAT'), builder: viewBuilder, history: viewHistory })[r](main);
+    ({ home: viewHome, guides: viewGuides, mocks: viewMocks, tsa: viewArchive('TSA'), bmat: viewArchive('BMAT'), builder: viewBuilder, history: viewHistory })[r](main);
     app.replaceChildren(header(), main);
   }
 
@@ -353,6 +353,24 @@
   }
   function attemptSummary(a) {
     return a.modules.filter(m => m.kind === 'mcq').map(m => { const sc = modScore(m); return `${m.name} ${sc.raw}/${sc.total}`; }).join(' · ') || 'Writing Task';
+  }
+
+  function viewGuides(main) {
+    const G = window.GUIDES || [];
+    const list = (t, xs) => h('div', null, h('h3', null, t), h('ul', null, xs.map(x => h('li', null, x))));
+    main.append(
+      h('section', null,
+        h('span', { class: 'eyebrow' }, 'How to answer'),
+        h('h1', null, 'Question guides'),
+        h('p', { class: 'lede' }, 'Every TARA question type: what it asks, how to recognise it, a method that works under time pressure, the wrong-answer patterns the options are built from, and a worked example.'),
+        h('nav', { class: 'guide-toc' }, G.map(g => h('a', { href: '#guides', onclick: e => { e.preventDefault(); document.getElementById('g-' + g.id).scrollIntoView({ behavior: 'smooth' }); } }, g.title)))),
+      ...['Critical Thinking', 'Problem Solving', 'Writing Task'].map(mod => h('section', null,
+        h('h2', null, mod),
+        h('div', { class: 'guides' }, G.filter(g => g.module === mod).map(g => h('article', { class: 'card guide', id: 'g-' + g.id },
+          h('h3', { class: 'guide-title' }, g.title),
+          h('p', null, g.what),
+          list('How to spot it', g.spot), list('Method', g.method), list('Wrong-answer patterns', g.traps),
+          h('details', { class: 'guide-ex' }, h('summary', null, 'Worked example'), h('p', null, g.example.q), h('p', null, h('b', null, 'Answer: '), g.example.a))))))));
   }
 
   function viewMocks(main) {
