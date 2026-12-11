@@ -295,3 +295,12 @@ textarea.essay { width: 100%; min-height: 46vh; border: 1px solid var(--line); b
 @media (prefers-reduced-motion: no-preference) {
   .opt, .loz, .btn { transition: border-color .12s, background-color .12s, box-shadow .12s; }
 }
+
+/* question guides */
+.guide-toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 14px; }
+.guides { display: grid; gap: 14px; }
+.guide h3 { margin: 4px 0 2px; font-size: 15px; }
+.guide .guide-title { font-size: 19px; margin: 0; }
+.guide ul { margin: 2px 0 0; padding-left: 20px; }
+.guide li { margin: 3px 0; }
+.guide-ex summary { cursor: pointer; font-weight: 600; }

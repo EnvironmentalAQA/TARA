@@ -308,6 +308,15 @@ textarea.essay { width: 100%; min-height: 46vh; border: 1px solid var(--line); b
   .opt, .loz, .btn { transition: border-color .12s, background-color .12s, box-shadow .12s; }
 }
 
+/* question guides */
+.guide-toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 14px; }
+.guides { display: grid; gap: 14px; }
+.guide h3 { margin: 4px 0 2px; font-size: 15px; }
+.guide .guide-title { font-size: 19px; margin: 0; }
+.guide ul { margin: 2px 0 0; padding-left: 20px; }
+.guide li { margin: 3px 0; }
+.guide-ex summary { cursor: pointer; font-weight: 600; }
+
 </style>
 </head>
 <body>
@@ -1797,6 +1806,225 @@ window.LEGACY=[{"id":"bmat-2003","exam":"BMAT","year":2003,"mins":60,"pdf":"http
   ]
 });
 
+/* Question-type guides: what each TARA question type asks, how to recognise it, a reliable method,
+   the wrong-answer patterns the options are built from, and a short original worked example. */
+window.GUIDES = [
+  {
+    id: 'main-conclusion', module: 'Critical Thinking', title: 'Main conclusion',
+    what: 'Pick the statement that best expresses the main point the author is arguing for: the claim everything else supports.',
+    spot: ['Stem: "Which of the following best expresses the main conclusion of the above argument?"',
+      'The passage gives reasons and at least one intermediate conclusion that itself supports the final point.'],
+    method: ['Find candidate claims, then apply the "therefore" test: put "therefore" in front of one claim after the others. The main conclusion is the one the rest lead to.',
+      'Indicator words help but don\'t decide: "so", "therefore", "thus", "hence", "should", "must". The conclusion can sit at the start, middle or end.',
+      'Separate an intermediate conclusion (supported by some reasons and then used as a reason) from the main conclusion (not used to support anything else).',
+      'Check the wording of the option matches the strength of the author\'s claim: "may" and "must" are not the same.'],
+    traps: ['A reason or piece of evidence stated in the passage (true, but not the conclusion).',
+      'The intermediate conclusion.', 'A claim that goes further than the author (stronger or broader).',
+      'A statement that is a consequence of the conclusion but is never said.', 'The counter-argument the author mentions in order to reject it.'],
+    example: { q: 'Cities that ban cars from their centres see more spending in local shops, because pedestrians stop more often than drivers. Shops are also more likely to stay open where footfall is high. So city councils should consider pedestrianising their centres, since this would help keep high streets alive.',
+      a: '"High streets would be kept alive by pedestrianisation" is an intermediate conclusion (supported by the footfall reasons). The main conclusion is "City councils should consider pedestrianising their centres": everything else supports it.' },
+  },
+  {
+    id: 'drawing-conclusion', module: 'Critical Thinking', title: 'Drawing a conclusion',
+    what: 'Choose the statement that can be reliably concluded from the passage: it must follow from what is given, with no extra assumptions.',
+    spot: ['Stem: "Which of the following conclusions can be drawn from the above passage?"', 'The passage is often a set of facts rather than an argument.'],
+    method: ['Treat every statement in the passage as true, and nothing else.',
+      'For each option, ask: "Must this be true if the passage is true?" Not "probably true" or "sensible".',
+      'Watch quantifiers: "some", "most", "all", "only". A conclusion about "all" from evidence about "most" fails.',
+      'Eliminate options that introduce new information, causes or comparisons not in the passage.'],
+    traps: ['Plausible real-world claims that the passage does not support.', 'Reversing a conditional: "all A are B" does not give "all B are A".',
+      'Claims about causes when the passage only gives a correlation.', 'Over-generalising from a sample.'],
+    example: { q: 'All the applicants who passed the interview were offered a place. Some applicants who were offered a place did not accept it. Priya was offered a place.',
+      a: 'We cannot conclude Priya passed the interview (places might be offered for other reasons) or that she accepted. We can conclude: "At least one applicant who was offered a place did not accept it" – it is stated directly. Options that reverse the first sentence are the trap.' },
+  },
+  {
+    id: 'assumption', module: 'Critical Thinking', title: 'Identifying an assumption',
+    what: 'Find the unstated claim the argument depends on: if it were false, the conclusion would no longer follow.',
+    spot: ['Stem: "Which of the following is an underlying assumption of the above argument?"'],
+    method: ['Find the conclusion and the reasons, then look for the gap between them.',
+      'Use the negation test: negate the option. If the argument collapses, it is a required assumption.',
+      'The assumption is never written in the passage. An option that repeats the passage is wrong.',
+      'Required assumptions are often modest: "at least some", "not all", "is not outweighed by".'],
+    traps: ['Statements that would strengthen the argument but are not needed.', 'Restatements of the premises or conclusion.',
+      'Over-strong claims ("all", "always") where a weaker one would do.', 'Statements on a related topic that the argument doesn\'t rely on.'],
+    example: { q: 'The new reading scheme raised test scores in the pilot schools. So introducing it in every school will raise national scores.',
+      a: 'Required assumption: "The pilot schools are representative of schools in general" (negate it and the generalisation fails). "Reading is important" is true but not needed.' },
+  },
+  {
+    id: 'evidence', module: 'Critical Thinking', title: 'Assessing the impact of additional evidence',
+    what: 'Decide which new piece of information most strengthens or most weakens the argument.',
+    spot: ['Stem: "Which of the following, if true, would most weaken / strengthen the above argument?"'],
+    method: ['Pin down the conclusion and the reasoning, especially the assumption it relies on.',
+      'To weaken: look for an alternative explanation, a reason the sample is unrepresentative, or evidence the assumption is false.',
+      'To strengthen: rule out an alternative explanation or support the assumption.',
+      'Assume every option is true. Judge only its effect on this argument\'s reasoning, not whether it seems realistic.'],
+    traps: ['Options that are relevant to the topic but not to the reasoning.', 'Options that affect a premise the conclusion doesn\'t depend on.',
+      'Options that strengthen when asked to weaken (read the stem twice).', 'Options that are neutral because they apply equally to both groups being compared.'],
+    example: { q: 'Towns with more cycle lanes have lower rates of heart disease. So building cycle lanes reduces heart disease.',
+      a: 'Weakens most: "Towns with more cycle lanes have younger populations on average" – an alternative cause of the correlation. Strengthens: "In towns that added cycle lanes, heart disease fell compared with similar towns that did not."' },
+  },
+  {
+    id: 'reasoning-errors', module: 'Critical Thinking', title: 'Detecting reasoning errors',
+    what: 'Identify the flaw: why the conclusion does not follow from the reasons.',
+    spot: ['Stem: "Which of the following identifies the flaw in the above argument?"'],
+    method: ['Name the move the argument makes, then match it to an option. Common flaws: confusing correlation with causation; necessary vs sufficient conditions; generalising from an unrepresentative sample; circular reasoning; restricting the options (false choice); attacking the person; slippery slope; confusing "some" and "all"; treating absence of evidence as evidence of absence.',
+      'The right option describes the flaw in terms of this argument. Check it really happens in the passage.'],
+    traps: ['A flaw that is real in general but doesn\'t occur here.', 'A criticism of a premise (saying a fact is untrue) rather than the reasoning.',
+      'Describing what the argument does correctly, in critical-sounding words.'],
+    example: { q: 'If it rains, the match is cancelled. The match was cancelled. So it must have rained.',
+      a: 'Flaw: it treats a sufficient condition (rain) as if it were necessary – the match could have been cancelled for another reason.' },
+  },
+  {
+    id: 'matching', module: 'Critical Thinking', title: 'Matching arguments',
+    what: 'Choose the argument whose structure is most similar to the one given (same pattern of reasoning, even on a different topic).',
+    spot: ['Stem: "Which of the following most closely parallels the reasoning used in the above argument?"'],
+    method: ['Turn the argument into letters: "All A are B; X is A; so X is B." Ignore the topic.',
+      'Note certainty words ("must", "probably"), negatives, and whether the argument is valid or flawed – the match must have the same strength and the same flaw (if any).',
+      'Abstract each option quickly and compare; eliminate any whose conclusion has a different form (recommendation vs prediction).'],
+    traps: ['Options on the same topic but with a different structure.', 'Options with the same structure but a different certainty level.',
+      'A valid version when the original is flawed (or the reverse).'],
+    example: { q: 'Every member of the choir can read music. Sam cannot read music. So Sam is not a member of the choir.',
+      a: 'Structure: All A are B; X is not B; so X is not A (valid). A match: "All the cakes contain flour. This dish contains no flour. So it is not one of the cakes."' },
+  },
+  {
+    id: 'principles', module: 'Critical Thinking', title: 'Applying principles',
+    what: 'Identify the general principle that underlies the argument, or the option that applies the same principle.',
+    spot: ['Stem: "Which of the following best illustrates the principle underlying the above argument?"'],
+    method: ['State the principle in one general sentence without the specific details: e.g. "people who benefit from something should pay for it".',
+      'Find the option that applies the same general rule to a different situation, with the same direction of judgement.'],
+    traps: ['Options on the same subject that use a different principle.', 'Options that apply the principle in reverse.',
+      'Principles that are broader or narrower than the one used.'],
+    example: { q: 'Motorists who cause congestion should pay a charge, because they impose costs on others.',
+      a: 'Principle: those who impose costs on others should pay for them. Matching option: "Factories that pollute rivers should pay for the clean-up."' },
+  },
+  {
+    id: 'relevant-selection', module: 'Problem Solving', title: 'Relevant selection',
+    what: 'Pick out only the information you need from a passage, table or chart that contains much more than the question requires.',
+    spot: ['Long stimulus with several tables or conditions; a short question asking for one value.'],
+    method: ['Read the question first, then scan the stimulus for the specific data needed.',
+      'Underline units and conditions (weekdays only, prices excluding VAT, return fares).',
+      'Do a rough estimate before calculating exactly; eliminate options of the wrong size.'],
+    traps: ['Distractor values that use irrelevant data or the wrong row/column.', 'Ignoring a condition stated in small print.', 'Unit mix-ups (minutes and hours, pence and pounds).'],
+    example: { q: 'A gym charges £30 a month, or £8 per visit off-peak and £10 peak. Ana visits 4 times a month, all off-peak. Which is cheaper and by how much?',
+      a: 'Pay-as-you-go: 4 × £8 = £32, so the monthly plan is cheaper by £2. The peak price is irrelevant.' },
+  },
+  {
+    id: 'finding-procedures', module: 'Problem Solving', title: 'Finding procedures',
+    what: 'Find a method to solve a problem with no obvious formula: combine several steps, test cases or work backwards.',
+    spot: ['Stems asking for a minimum, maximum, total, or "how many ways"; puzzles about schedules, costs, or arrangements.'],
+    method: ['Write down what you know and what you need; try a small case to see the pattern.',
+      'Work backwards from the options: test each in the conditions (often fastest).',
+      'For maximum/minimum, consider extreme cases and check every constraint.'],
+    traps: ['Answers that satisfy most but not all conditions.', 'Off-by-one errors in counting (fence-post problems).', 'Stopping at the first solution when a smaller or larger one exists.'],
+    example: { q: 'A 10 m fence needs a post every 2 m, including both ends. How many posts?',
+      a: '10 ÷ 2 = 5 gaps, so 6 posts (one more than the number of gaps).' },
+  },
+  {
+    id: 'similarity', module: 'Problem Solving', title: 'Identifying similarity',
+    what: 'Recognise the same relationship or pattern presented in a different form: a graph matching a table, a net matching a solid, or an equivalent rule.',
+    spot: ['Options are diagrams, graphs or alternative representations of the same data.'],
+    method: ['Pick one or two distinctive features of the original (a peak, a ratio, a corner) and check each option for them.',
+      'Eliminate quickly on one feature, then check the survivors on a second.',
+      'For spatial problems, track one marked face or corner through the transformation.'],
+    traps: ['Mirror images where a rotation was needed.', 'Graphs with the right shape but the wrong scale or starting value.', 'Rules that match some but not all of the data.'],
+    example: { q: 'A table shows sales rising by 10 each month from 20. Which graph matches?',
+      a: 'A straight line starting at 20 with gradient 10 per month. Reject curves (not constant growth) and lines starting at 0.' },
+  },
+  {
+    id: 'writing', module: 'Writing Task', title: 'Writing Task',
+    what: 'Write a reasoned argument in response to one of three prompts in 40 minutes, up to 750 words. It is not marked by UAT-UK but is sent to your universities.',
+    spot: ['Prompts are questions or statements that can be argued either way.'],
+    method: ['Spend 5–8 minutes planning: define key terms, decide your position, list 2–3 arguments and the strongest counter-argument.',
+      'Structure: introduction with a clear thesis; one main point per paragraph with an example; a paragraph that takes the counter-argument seriously and answers it; a conclusion that answers the question.',
+      'Be precise: distinguish "often" from "always"; give concrete examples; avoid sweeping claims.',
+      'Leave 3–4 minutes to check spelling (spell-check is off) and that every paragraph links back to the question.'],
+    traps: ['Describing both sides without taking a position.', 'Answering a different, easier question.', 'Running out of time before the conclusion.'],
+    example: { q: '"Universities should only admit students on the basis of exam results." Discuss.',
+      a: 'Plan: define "only". Thesis: exam results should be central but not the only factor. Arguments: results are objective and comparable; but they reflect schooling opportunity, and admissions tests and context can add information. Counter: other measures can be gamed – answer: use them alongside results, not instead. Conclude by answering "only" directly.' },
+  },
+];
+
+/* Deeper guide material: a fuller explanation of each question type and two more original practice examples.
+   Merged into window.GUIDES by id. */
+(function () {
+  const MORE = {
+    'main-conclusion': {
+      deep: ['Map the argument before reading the options: label each sentence R (reason), IC (intermediate conclusion), C (main conclusion), CA (counter-argument) or X (context).',
+        'A recommendation ("should", "ought", "needs to") is very often the main conclusion, because facts in the passage are usually there to support it.',
+        'If two options both look right, ask which one the other supports. The one being supported is higher up the argument.',
+        'Paraphrase test: the correct option says the same thing as the author\'s conclusion, in different words, with the same scope and strength.'],
+      practice: [
+        { q: 'Some people say homework improves results, but studies of primary-age pupils find no such effect. Younger children also lose time for play, which matters for their development. Primary schools should therefore stop setting homework.', a: 'Main conclusion: primary schools should stop setting homework. "Studies find no effect" is a reason; "homework improves results" is a counter-argument the author rejects.' },
+        { q: 'Electric scooters cut short car journeys. Fewer short car journeys reduce urban air pollution. So electric scooters can help cities meet their air-quality targets, and councils should allow scooter-hire schemes.', a: 'The intermediate conclusion is that scooters can help meet air-quality targets; the main conclusion is that councils should allow scooter-hire schemes.' }] },
+    'drawing-conclusion': {
+      deep: ['The correct answer must be true if the passage is true: treat the passage as fact and ask "must this follow?"',
+        'Watch quantifiers: "some", "most", "all", "only". A passage about "most" never lets you conclude "all".',
+        'Correct answers are often cautious and combine two pieces of information from the passage.',
+        'Eliminate options that introduce new information, even if plausible in real life.'],
+      practice: [
+        { q: 'All the members of the chess club are also in the maths club. Some members of the maths club play the piano.', a: 'Nothing follows about chess players and the piano: the piano players in the maths club may or may not include chess club members.' },
+        { q: 'The museum is free on Mondays. Tom visited the museum and paid for entry.', a: 'Tom did not visit on a Monday (assuming the stated policy was in force).' }] },
+    'assumption': {
+      deep: ['An assumption is an unstated step the argument needs. Negation test: if the negation of the option destroys the argument, it is a necessary assumption.',
+        'Look for the gap between the reasons and the conclusion – especially a change of terms (e.g. from "popular" to "good").',
+        'Don\'t pick statements already given in the passage; they are reasons, not assumptions.'],
+      practice: [
+        { q: 'Sales of e-books have risen, so people are reading more.', a: 'Assumes that the rise in e-book sales is not simply replacing print book sales (overall reading has increased).' },
+        { q: 'The new drug lowered blood pressure in trials, so it will reduce heart attacks.', a: 'Assumes that lowering blood pressure by this drug reduces heart attacks (no other harmful side effects outweigh the benefit).' }] },
+    'evidence': {
+      deep: ['Identify the conclusion first, then ask whether the new evidence makes it more or less likely.',
+        'Weakeners often provide an alternative explanation or show a correlation is not causation.',
+        'Strengtheners often rule out an alternative explanation or show the reasoning applies more widely.'],
+      practice: [
+        { q: 'A town with more cycle lanes has fewer car accidents, so cycle lanes reduce accidents. Which weakens this? "The town also lowered its speed limit at the same time."', a: 'Weakens: an alternative explanation for fewer accidents.' },
+        { q: 'Same argument. Which strengthens? "Accident rates fell only on roads where cycle lanes were added."', a: 'Strengthens: rules out a town-wide cause.' }] },
+    'reasoning-errors': {
+      deep: ['Common flaws: confusing correlation with causation, generalising from a small sample, confusing necessary and sufficient conditions, circular reasoning, ad hominem, straw man, false dilemma, slippery slope, post hoc.',
+        'Describe the flaw abstractly, then match the option that names it.'],
+      practice: [
+        { q: 'If it rains, the match is cancelled. The match was cancelled, so it must have rained.', a: 'Affirming the consequent: the match could have been cancelled for another reason.' },
+        { q: 'Either we ban all cars from the city or pollution will never fall.', a: 'False dilemma: other options exist.' }] },
+    'matching': {
+      deep: ['Reduce the passage to its logical structure using letters (A, B) and compare the options\' structures, not their topics.',
+        'Check the strength of the conclusion and any conditionals match exactly.'],
+      practice: [
+        { q: 'Structure: All A are B; C is A; so C is B.', a: 'Match: "All dogs are mammals; Rex is a dog; so Rex is a mammal."' },
+        { q: 'Structure: If A then B; not B; so not A.', a: 'Match: "If the shop is open, the lights are on; the lights are off; so the shop is closed."' }] },
+    'principles': {
+      deep: ['A principle is a general rule that supports the argument\'s reasoning beyond the particular case.',
+        'The correct principle covers the case in the passage and links the reasons to the conclusion.',
+        'Wrong options are often too narrow (just restate the case) or go beyond the argument.'],
+      practice: [
+        { q: 'Supermarkets should not sell energy drinks to under-16s, because the drinks harm children\'s health.', a: 'Principle: businesses should not sell products to children that are likely to harm them.' },
+        { q: 'We should restore the old bridge because it is part of the town\'s heritage.', a: 'Principle: features of historic value should be preserved.' }] },
+    'relevant-selection': {
+      deep: ['Start from the question and find only the information needed; most of the data is a distractor.',
+        'Underline units and conditions; check whether the question asks for "at least", "at most" or "exactly".'],
+      practice: [
+        { q: 'A train leaves at 09:40 and takes 2 h 35 min. A connecting bus leaves every 20 minutes from 12:00. What is the earliest bus?', a: 'Train arrives 12:15, so the 12:20 bus.' },
+        { q: 'Tickets cost £8 for adults and £5 for children; a family ticket (2 adults and 2 children) costs £22. What does a family of 2 adults and 3 children pay at least?', a: 'Family ticket + 1 child = £27 (cheaper than £31 separately).' }] },
+    'finding-procedures': {
+      deep: ['Find the method or formula; set up the calculation in words first, then numbers.',
+        'Try small cases or trial and improvement when algebra is slow; check the answer against the options.'],
+      practice: [
+        { q: 'A price is increased by 25% and then reduced by 20%. What is the overall change?', a: '1.25 × 0.8 = 1, so no change.' },
+        { q: 'Three friends share a bill in the ratio 2:3:5. The largest share is £40. What is the total bill?', a: '5 parts = £40, so 10 parts = £80.' }] },
+    'similarity': {
+      deep: ['Identify the structure of the given situation and find the option with the same underlying structure, not the same surface details.'],
+      practice: [
+        { q: 'Which situation is like "buying 3 for the price of 2"? ', a: 'A one-third discount on each item (each item effectively costs two-thirds).' },
+        { q: 'Which is similar to "a ratio that stays constant as numbers scale up"?', a: 'Direct proportion, e.g. cost per kilogram of apples.' }] },
+    'writing': {
+      deep: ['Plan for about 5 minutes: decide your position, two or three main arguments, and a counter-argument with a response.',
+        'Structure: introduction defining terms and stating your position; body paragraphs with reasons and examples; a counter-argument; conclusion.',
+        'Use precise examples and avoid vague generalisations.'],
+      practice: [
+        { q: '"Social media does more harm than good." Discuss.', a: 'Plan: define harm and good; argue harm to mental health and spread of misinformation; counter: connectivity, activism; conclude with a qualified judgement.' },
+        { q: '"Universities should prioritise teaching over research." Discuss.', a: 'Plan: teaching as main purpose for students; research drives knowledge and attracts funding; conclude both are interdependent.' }] },
+  };
+  (window.GUIDES || []).forEach(g => { const m = MORE[g.id]; if (m) Object.assign(g, m); });
+})();
+
 
 </script>
 <script>
@@ -2061,14 +2289,14 @@ window.LEGACY=[{"id":"bmat-2003","exam":"BMAT","year":2003,"mins":60,"pdf":"http
 
   /* ================= site views ================= */
   const app = document.getElementById('app');
-  const ROUTES = ['home', 'mocks', 'tsa', 'bmat', 'builder', 'history'];
+  const ROUTES = ['home', 'guides', 'mocks', 'tsa', 'bmat', 'builder', 'history'];
   function route() { const r = (location.hash || '#home').slice(1); return ROUTES.includes(r) ? r : 'home'; }
   function navLink(id, label) { return h('a', { href: '#' + id, 'aria-current': route() === id ? 'page' : null }, label); }
 
   function header() {
     return h('header', { class: 'site-head' }, h('div', { class: 'wrap' },
       h('a', { class: 'brand', href: '#home' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, h('i'), h('i', { class: 'f' }), h('i')), 'TARA Practice Room'),
-      h('nav', { class: 'nav', 'aria-label': 'Sections' }, navLink('home', 'Overview'), navLink('mocks', 'TARA papers'), navLink('tsa', 'TSA archive'), navLink('bmat', 'BMAT archive'), navLink('builder', 'Build a module'), navLink('history', 'My results'))));
+      h('nav', { class: 'nav', 'aria-label': 'Sections' }, navLink('home', 'Overview'), navLink('guides', 'Question guides'), navLink('mocks', 'TARA papers'), navLink('tsa', 'TSA archive'), navLink('bmat', 'BMAT archive'), navLink('builder', 'Build a module'), navLink('history', 'My results'))));
   }
 
   function renderSite() {
@@ -2076,7 +2304,7 @@ window.LEGACY=[{"id":"bmat-2003","exam":"BMAT","year":2003,"mins":60,"pdf":"http
     const r = route();
     const main = h('main', { class: 'wrap' });
     const rb = resumeBanner(); if (rb) main.append(rb);
-    ({ home: viewHome, mocks: viewMocks, tsa: viewArchive('TSA'), bmat: viewArchive('BMAT'), builder: viewBuilder, history: viewHistory })[r](main);
+    ({ home: viewHome, guides: viewGuides, mocks: viewMocks, tsa: viewArchive('TSA'), bmat: viewArchive('BMAT'), builder: viewBuilder, history: viewHistory })[r](main);
     app.replaceChildren(header(), main);
   }
 
@@ -2155,6 +2383,26 @@ window.LEGACY=[{"id":"bmat-2003","exam":"BMAT","year":2003,"mins":60,"pdf":"http
   }
   function attemptSummary(a) {
     return a.modules.filter(m => m.kind === 'mcq').map(m => { const sc = modScore(m); return `${m.name} ${sc.raw}/${sc.total}`; }).join(' · ') || 'Writing Task';
+  }
+
+  function viewGuides(main) {
+    const G = window.GUIDES || [];
+    const list = (t, xs) => h('div', null, h('h3', null, t), h('ul', null, xs.map(x => h('li', null, x))));
+    main.append(
+      h('section', null,
+        h('span', { class: 'eyebrow' }, 'How to answer'),
+        h('h1', null, 'Question guides'),
+        h('p', { class: 'lede' }, 'Every TARA question type: what it asks, how to recognise it, a method that works under time pressure, the wrong-answer patterns the options are built from, and a worked example.'),
+        h('nav', { class: 'guide-toc' }, G.map(g => h('a', { href: '#guides', onclick: e => { e.preventDefault(); document.getElementById('g-' + g.id).scrollIntoView({ behavior: 'smooth' }); } }, g.title)))),
+      ...['Critical Thinking', 'Problem Solving', 'Writing Task'].map(mod => h('section', null,
+        h('h2', null, mod),
+        h('div', { class: 'guides' }, G.filter(g => g.module === mod).map(g => h('article', { class: 'card guide', id: 'g-' + g.id },
+          h('h3', { class: 'guide-title' }, g.title),
+          h('p', null, g.what),
+          list('How to spot it', g.spot), list('Method', g.method), list('Wrong-answer patterns', g.traps),
+          g.deep ? list('In depth', g.deep) : null,
+          h('details', { class: 'guide-ex' }, h('summary', null, 'Worked example'), h('p', null, g.example.q), h('p', null, h('b', null, 'Answer: '), g.example.a)),
+          ...(g.practice || []).map((x, i) => h('details', { class: 'guide-ex' }, h('summary', null, 'More practice ' + (i + 1)), h('p', null, x.q), h('p', null, h('b', null, 'Answer: '), x.a)))))))));
   }
 
   function viewMocks(main) {
