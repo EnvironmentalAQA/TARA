@@ -370,7 +370,9 @@
           h('h3', { class: 'guide-title' }, g.title),
           h('p', null, g.what),
           list('How to spot it', g.spot), list('Method', g.method), list('Wrong-answer patterns', g.traps),
-          h('details', { class: 'guide-ex' }, h('summary', null, 'Worked example'), h('p', null, g.example.q), h('p', null, h('b', null, 'Answer: '), g.example.a))))))));
+          g.deep ? list('In depth', g.deep) : null,
+          h('details', { class: 'guide-ex' }, h('summary', null, 'Worked example'), h('p', null, g.example.q), h('p', null, h('b', null, 'Answer: '), g.example.a)),
+          ...(g.practice || []).map((x, i) => h('details', { class: 'guide-ex' }, h('summary', null, 'More practice ' + (i + 1)), h('p', null, x.q), h('p', null, h('b', null, 'Answer: '), x.a)))))))));
   }
 
   function viewMocks(main) {

@@ -7,7 +7,7 @@ root = pathlib.Path(__file__).parent
 src = root / 'src'
 legacy = json.loads((src / 'legacy.json').read_text())
 data = 'window.LEGACY=' + json.dumps(legacy, separators=(',', ':')) + ';\n'
-for name in ('mock1.js', 'mock2.js', 'mock3.js', 'guides.js'):
+for name in ('mock1.js', 'mock2.js', 'mock3.js', 'guides.js', 'guides_more.js'):
     data += (src / name).read_text() + '\n'
 page = (src / 'template.html').read_text()
 page = page.replace('/*CSS*/', (src / 'app.css').read_text()).replace('/*DATA*/', data).replace('/*APP*/', (src / 'app.js').read_text())
