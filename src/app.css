@@ -304,3 +304,13 @@ textarea.essay { width: 100%; min-height: 46vh; border: 1px solid var(--line); b
 .guide ul { margin: 2px 0 0; padding-left: 20px; }
 .guide li { margin: 3px 0; }
 .guide-ex summary { cursor: pointer; font-weight: 600; }
+
+/* step-through diagrams in the question guides */
+.dk-anim{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunken)}
+.dk-anim .dk-at{font-size:.95em;margin-bottom:8px}
+.dk-svg svg{width:100%;height:auto;max-height:420px;display:block}
+.dk-svg svg text{fill:var(--ink);font-family:var(--font-ui)}.dk-svg svg .mu{fill:var(--muted)}
+.dk-svg [data-s]{transition:opacity .4s}.dk-svg .dk-hide{opacity:0}
+.dk-cap{margin:10px 0 0;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-height:3em}
+.dk-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.dk-n{margin-left:auto;color:var(--muted);font-size:.85em}
+@media print{.dk-svg .dk-hide{opacity:1}.dk-ctl{display:none}}
