@@ -62,9 +62,10 @@ p { margin: 0; }
 .site-head { border-bottom: 1px solid var(--line); background: var(--surface); }
 .site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-block: 14px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; text-decoration: none; color: var(--ink); }
-.brand-mark { display: grid; grid-template-columns: repeat(3, 7px); gap: 3px; }
-.brand-mark i { width: 7px; height: 11px; border: 1.5px solid var(--omr); border-radius: 4px; display: block; }
-.brand-mark i.f { background: var(--omr); }
+.brand-mark { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; color: #fff;
+  background: linear-gradient(145deg, color-mix(in oklab, #b0476a 82%, #fff), #b0476a 55%, color-mix(in oklab, #b0476a 75%, #000));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -2px 0 rgba(0,0,0,.2), 0 6px 16px -8px #b0476a; }
+.brand-mark svg { width: 20px; height: 20px; display: block; }
 .nav { display: flex; flex-wrap: wrap; gap: 4px; }
 .nav a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: var(--r); font-weight: 500; font-size: 14px; }
 .nav a:hover { color: var(--ink); background: var(--sunken); }

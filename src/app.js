@@ -25,6 +25,8 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } }
   };
+  // subject icon, shared with the Stanley Studying Section hub
+  const BRAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 18h5.6M10.2 21h3.6"/><path d="M12 2.8a6.2 6.2 0 0 0-3.7 11.2c.6.5.9 1.1.9 1.9v.1h5.6v-.1c0-.8.3-1.4.9-1.9A6.2 6.2 0 0 0 12 2.8z"/><path d="M12 15.9v-4.4l-1.8-1.8M12 11.5l1.8-1.8"/></svg>';
   function h(tag, attrs, ...kids) {
     const el = document.createElement(tag);
     if (attrs) for (const [k, v] of Object.entries(attrs)) {
@@ -265,7 +267,7 @@
 
   function header() {
     return h('header', { class: 'site-head' }, h('div', { class: 'wrap' },
-      h('a', { class: 'brand', href: '#home' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, h('i'), h('i', { class: 'f' }), h('i')), 'TARA Practice Room'),
+      h('a', { class: 'brand', href: '#home' }, Object.assign(h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), { innerHTML: BRAND_ICON }), 'TARA Practice Room'),
       h('nav', { class: 'nav', 'aria-label': 'Sections' }, navLink('home', 'Overview'), navLink('guides', 'Question guides'), navLink('mocks', 'TARA papers'), navLink('tsa', 'TSA archive'), navLink('bmat', 'BMAT archive'), navLink('builder', 'Build a module'), navLink('history', 'My results'))));
   }
 
