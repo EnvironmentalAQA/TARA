@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23b0476a%22/%3E%3Cg transform=%22translate(4 4)%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9.2 18h5.6M10.2 21h3.6%22/%3E%3Cpath d=%22M12 2.8a6.2 6.2 0 0 0-3.7 11.2c.6.5.9 1.1.9 1.9v.1h5.6v-.1c0-.8.3-1.4.9-1.9A6.2 6.2 0 0 0 12 2.8z%22/%3E%3Cpath d=%22M12 15.9v-4.4l-1.8-1.8M12 11.5l1.8-1.8%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="/StanleyStudyingSection/account.js" defer></script>
 <title>TARA Practice Room</title>
@@ -74,9 +75,10 @@ p { margin: 0; }
 .site-head { border-bottom: 1px solid var(--line); background: var(--surface); }
 .site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-block: 14px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; text-decoration: none; color: var(--ink); }
-.brand-mark { display: grid; grid-template-columns: repeat(3, 7px); gap: 3px; }
-.brand-mark i { width: 7px; height: 11px; border: 1.5px solid var(--omr); border-radius: 4px; display: block; }
-.brand-mark i.f { background: var(--omr); }
+.brand-mark { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; color: #fff;
+  background: linear-gradient(145deg, color-mix(in oklab, #b0476a 82%, #fff), #b0476a 55%, color-mix(in oklab, #b0476a 75%, #000));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -2px 0 rgba(0,0,0,.2), 0 6px 16px -8px #b0476a; }
+.brand-mark svg { width: 20px; height: 20px; display: block; }
 .nav { display: flex; flex-wrap: wrap; gap: 4px; }
 .nav a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: var(--r); font-weight: 500; font-size: 14px; }
 .nav a:hover { color: var(--ink); background: var(--sunken); }
@@ -2068,6 +2070,8 @@ window.GUIDE_DIAGRAMS={"main-conclusion": {"title": "Map the argument", "svg": "
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
     del(k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } }
   };
+  // subject icon, shared with the Stanley Studying Section hub
+  const BRAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 18h5.6M10.2 21h3.6"/><path d="M12 2.8a6.2 6.2 0 0 0-3.7 11.2c.6.5.9 1.1.9 1.9v.1h5.6v-.1c0-.8.3-1.4.9-1.9A6.2 6.2 0 0 0 12 2.8z"/><path d="M12 15.9v-4.4l-1.8-1.8M12 11.5l1.8-1.8"/></svg>';
   function h(tag, attrs, ...kids) {
     const el = document.createElement(tag);
     if (attrs) for (const [k, v] of Object.entries(attrs)) {
@@ -2308,7 +2312,7 @@ window.GUIDE_DIAGRAMS={"main-conclusion": {"title": "Map the argument", "svg": "
 
   function header() {
     return h('header', { class: 'site-head' }, h('div', { class: 'wrap' },
-      h('a', { class: 'brand', href: '#home' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, h('i'), h('i', { class: 'f' }), h('i')), 'TARA Practice Room'),
+      h('a', { class: 'brand', href: '#home' }, Object.assign(h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), { innerHTML: BRAND_ICON }), 'TARA Practice Room'),
       h('nav', { class: 'nav', 'aria-label': 'Sections' }, navLink('home', 'Overview'), navLink('guides', 'Question guides'), navLink('mocks', 'TARA papers'), navLink('tsa', 'TSA archive'), navLink('bmat', 'BMAT archive'), navLink('builder', 'Build a module'), navLink('history', 'My results'))));
   }
 
