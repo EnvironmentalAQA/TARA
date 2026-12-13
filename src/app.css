@@ -315,3 +315,17 @@ textarea.essay { width: 100%; min-height: 46vh; border: 1px solid var(--line); b
 .dk-cap{margin:10px 0 0;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-height:3em}
 .dk-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.dk-n{margin-left:auto;color:var(--muted);font-size:.85em}
 @media print{.dk-svg .dk-hide{opacity:1}.dk-ctl{display:none}}
+
+/* subject-worlds start: TARA identity (Manrope, answer-sheet bubble motif); the test player keeps its exam-centre look */
+:root { --font-ui: "Manrope", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --head-bg: color-mix(in oklab, #b0476a 26%, #06070b); }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.015em; }
+.site-head { position: relative; overflow: hidden; background: var(--head-bg); border-bottom: 3px solid #b0476a; }
+.site-head:before { content: ""; position: absolute; inset: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.3%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 width=%2296%22 height=%2240%22%3E%3Crect x=%224%22 y=%2210%22 width=%2214%22 height=%2220%22 rx=%227%22/%3E%3Crect x=%2228%22 y=%2210%22 width=%2214%22 height=%2220%22 rx=%227%22 fill=%22%23fff%22/%3E%3Crect x=%2252%22 y=%2210%22 width=%2214%22 height=%2220%22 rx=%227%22/%3E%3Crect x=%2276%22 y=%2210%22 width=%2214%22 height=%2220%22 rx=%227%22/%3E%3C/svg%3E"); opacity: .22;
+  -webkit-mask: linear-gradient(100deg, transparent 30%, #000 85%); mask: linear-gradient(100deg, transparent 30%, #000 85%); }
+.site-head .wrap { position: relative; }
+.site-head .brand { color: #fff; font-weight: 800; }
+.site-head .brand-mark { background: #b0476a; }
+.site-head .nav a { color: color-mix(in oklab, #fff 78%, #b0476a); }
+.site-head .nav a:hover { color: #fff; background: rgba(255,255,255,.09); }
+.site-head .nav a[aria-current="page"] { color: #fff; background: #b0476a; box-shadow: none; }
+/* subject-worlds end */
