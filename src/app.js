@@ -355,6 +355,27 @@
     return a.modules.filter(m => m.kind === 'mcq').map(m => { const sc = modScore(m); return `${m.name} ${sc.raw}/${sc.total}`; }).join(' · ') || 'Writing Task';
   }
 
+  // A step-through diagram: elements with data-s="n" appear from step n; captions change with each step.
+  function guideDiagram(d) {
+    const n = d.caps.length;
+    const fig = h('figure', { class: 'dk-anim' }, h('figcaption', { class: 'dk-at' }, h('b', null, 'Diagram: '), d.title));
+    const pic = h('div', { class: 'dk-svg' }); pic.innerHTML = d.svg; fig.append(pic);
+    const cap = h('p', { class: 'dk-cap', 'aria-live': 'polite' });
+    const cnt = h('span', { class: 'dk-n' });
+    let i = 1;
+    const show = k => {
+      i = Math.max(1, Math.min(n, k));
+      pic.querySelectorAll('[data-s]').forEach(el => el.classList.toggle('dk-hide', i < +el.getAttribute('data-s')));
+      cap.innerHTML = d.caps[i - 1]; cnt.textContent = 'Step ' + i + ' of ' + n;
+    };
+    fig.append(cap, h('div', { class: 'dk-ctl' },
+      h('button', { type: 'button', class: 'btn small', onclick: () => show(i - 1) }, '← Back'),
+      h('button', { type: 'button', class: 'btn small', onclick: () => show(i + 1) }, 'Next →'),
+      h('button', { type: 'button', class: 'btn small', onclick: () => show(n) }, 'Show all'), cnt));
+    show(1);
+    return fig;
+  }
+
   function viewGuides(main) {
     const G = window.GUIDES || [];
     const list = (t, xs) => h('div', null, h('h3', null, t), h('ul', null, xs.map(x => h('li', null, x))));
@@ -371,6 +392,7 @@
           h('p', null, g.what),
           list('How to spot it', g.spot), list('Method', g.method), list('Wrong-answer patterns', g.traps),
           g.deep ? list('In depth', g.deep) : null,
+          (window.GUIDE_DIAGRAMS || {})[g.id] ? guideDiagram(window.GUIDE_DIAGRAMS[g.id]) : null,
           h('details', { class: 'guide-ex' }, h('summary', null, 'Worked example'), h('p', null, g.example.q), h('p', null, h('b', null, 'Answer: '), g.example.a)),
           ...(g.practice || []).map((x, i) => h('details', { class: 'guide-ex' }, h('summary', null, 'More practice ' + (i + 1)), h('p', null, x.q), h('p', null, h('b', null, 'Answer: '), x.a)))))))));
   }
